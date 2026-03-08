@@ -1,0 +1,230 @@
+/* Color Palette & Variables */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --dark-slate: #0f172a;
+    --text-main: #334155;
+    --text-light: #64748b;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+/* Navigation Styling */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed; /* Isse nav bar hamesha top par rahegi */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+
+}
+
+/* Scroll hone par background change hoga */
+nav.scrolled {
+    background: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(10px); /* Blur effect */
+    padding: 12px 8%; /* Thodi patli ho jayegi */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Entrance Animation Definition */
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Nav Links Styling */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative; /* Hover line ke liye zaroori hai */
+    transition: color 0.3s ease;
+}
+
+/* Underline Hover Animation */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #007bff; /* Aapka brand blue color */
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%; /* Mouse lane par line draw hogi */
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+/* Page Header */
+.page-header {
+    background: var(--secondary-color);
+    padding: 150px 0 80px;
+    text-align: center;
+    color: var(--white);
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Hero Section */
+.portfolio-hero {
+    text-align: center;
+    padding: 100px 10% 60px;
+    background: radial-gradient(circle at top right, #dbeafe, transparent);
+}
+
+.portfolio-hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, var(--dark-slate), var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.portfolio-hero p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Portfolio Grid */
+.container {
+    width: 85%;
+    margin: 40px auto 100px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* Project Card Styling */
+.card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(37, 99, 235, 0.1);
+}
+
+.card-img {
+    height: 240px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.card-img i {
+    font-size: 60px;
+    color: #cbd5e1;
+    transition: 0.5s;
+}
+
+/* Hover Overlay */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(37, 99, 235, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.4s ease;
+}
+
+.card:hover .overlay { opacity: 1; }
+.card:hover .card-img i { transform: scale(0.8); }
+
+.view-btn {
+    padding: 12px 28px;
+    background: var(--white);
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    transform: translateY(20px);
+    transition: 0.4s;
+}
+
+.card:hover .view-btn { transform: translateY(0); }
+
+.card-content { padding: 25px; }
+.card-content span {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.card-content h3 {
+    margin: 10px 0 8px;
+    font-size: 1.4rem;
+    color: var(--dark-slate);
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: white;
+    padding: 40px 10%;
+    text-align: center;
+}
+
+.footer{
+    position: relative;
+    top:50px;
+    
+}
